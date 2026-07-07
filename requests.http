@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:3000
+
+### 1. GET /announcements без параметрів (спочатку масив буде порожнім)
+GET {{baseUrl}}/announcements
+
+### 2. POST /announcements з валідними даними (Створення №1)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS ROG Strix",
+  "description": "Ідеальний стан, 16GB RAM, RTX 3060. Використовувався обережно.",
+  "price": 28000,
+  "category": "sale",
+  "contactInfo": "0991234567"
+}
+
+### 3. POST /announcements з валідними даними (Створення №2)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Послуги розробки на Node.js та React",
+  "description": "Створення сучасних REST API та веб-додатків під ключ.",
+  "price": 1500,
+  "category": "service",
+  "contactInfo": "0507654321"
+}
+
+### 4. POST /announcements з невалідними даними (Тест валідації 400)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Ноут",
+  "description": "Короткий",
+  "price": -50,
+  "category": "wrong-category",
+  "contactInfo": "12"
+}
+
+### 5. GET /announcements з параметром search (шукаємо ASUS)
+GET {{baseUrl}}/announcements?search=asus
+
+### 6. GET /announcements з параметрами sort та page
+GET {{baseUrl}}/announcements?sort=oldest&page=1
+
+### 7. GET /announcements/:id з id, який існує (підстав 1 або інший створений ID)
+GET {{baseUrl}}/announcements/1
+
+### 8. GET /announcements/:id з ID, якого не існує (Тест 404)
+GET {{baseUrl}}/announcements/999
+
+### 9. PATCH /announcements/:id з частковими даними
+PATCH {{baseUrl}}/announcements/1
+Content-Type: application/json
+
+{
+  "price": 26500,
+  "title": "Продам ноутбук ASUS ROG (Знижено ціну!)"
+}
+
+### 10. PATCH /announcements/:id з порожнім тілом (Тест валідації 400)
+PATCH {{baseUrl}}/announcements/1
+Content-Type: application/json
+
+{}
+
+### 11. PATCH /announcements/:id з ID, якого не існує (Тест 404)
+PATCH {{baseUrl}}/announcements/999
+Content-Type: application/json
+
+{
+  "price": 5000
+}
+
+### 12. DELETE /announcements/:id з ID, якого не існує (Тест 404)
+DELETE {{baseUrl}}/announcements/999
+
+### 13. DELETE /announcements/:id (Успішне видалення 204)
+DELETE {{baseUrl}}/announcements/1
